@@ -1,0 +1,106 @@
+# pbr - example configuration.
+# Run:   pbr.exe run -c pbr.yaml
+# Check: pbr.exe check -c pbr.yaml
+#
+# All fields are optional except proxies.<name>.url (when a proxy is used).
+# Default values are shown in the comments.
+
+# Logging level: debug | info | warning | error (default: info).
+log_level: info
+
+# Log file; empty means console only (default: "").
+# Parent directories are created and the file is appended to.
+# Overridden by --log-file (an empty value forces console only).
+log_file: ""
+
+engine:
+  # What to do with traffic that matches no rule:
+  # proxy (default) | direct | block
+  default_action: proxy
+
+  # Which proxy to use for default_action: proxy and for proxy policies.
+  # Optional when there is only one proxy; required when there are several.
+  proxy: main
+
+  # DNS (port 53): direct (default) | proxy.
+  # proxy requires a SOCKS5 proxy. With dns: proxy the engine cannot see
+  # domains from proxied DNS answers, so rules with `domains` will likely
+  # not match; use dns: direct if you need domain rules.
+  dns: direct
+
+  # UDP: proxy (default) | direct | block.
+  # proxy requires a SOCKS5 proxy that supports UDP ASSOCIATE; HTTP proxies
+  # cannot carry UDP. Use block to prevent UDP leaks (QUIC, games) when the
+  # proxy does not support UDP; DNS still works because the DNS rule
+  # (port 53) is evaluated before the UDP policy. Use direct if UDP should
+  # bypass the proxy.
+  udp: block
+
+  # IPv6: proxy (default) | direct | block.
+  ipv6: proxy
+
+  # Local networks and localhost (127.0.0.0/8, 10/8, 172.16/12, 192.168/16,
+  # 169.254/16, 100.64/10, multicast, ::1, fe80::/10, fc00::/7) go direct.
+  allow_lan: true
+
+  # Behavior when the proxy is unavailable: block (default).
+  # Connections are simply not established (no direct leak).
+  on_unavailable: block
+
+proxies:
+  # Proxy URL schemes:
+  #   socks5://  - SOCKS5, hostnames are resolved locally by pbr
+  #   socks5h:// - SOCKS5, hostnames are resolved by the proxy (remote DNS)
+  #   http://    - HTTP CONNECT, hostnames are resolved by the proxy, TCP only
+  # Credentials in the URL: socks5h://user:pass@host:port
+  # Percent-encode special characters (for example %40 for @).
+  main:
+    url: socks5h://127.0.0.1:1080
+    # Proxy probe timeout used by `pbr.exe check`: 1s to 120s (default 10s).
+    timeout: 10s
+
+  # Example second proxy (uncomment if needed).
+  # With two or more proxies, set engine.proxy and the proxy field in rules.
+  # corp:
+  #   url: http://user:password@10.0.0.1:3128
+  #   timeout: 10s
+
+# Rules are evaluated from top to bottom; the FIRST match wins.
+# A rule matches when the process AND address/domain/port filters AND the
+# protocol match. An empty filter means "any".
+#
+# process: executable name (chrome.exe), a wildcard with * only (chrome*.exe)
+#          or a full path with backslashes. Regular expressions and the "?"
+#          wildcard are NOT supported. Empty means all processes.
+# domains and ips are combined with OR (an address OR a domain matches).
+# ports: a number, a range like 8000-9000, or *.
+# protocols: tcp, udp or both (default: both).
+rules:
+  - name: "Telegram direct"
+    enabled: true
+    process: [Telegram.exe]
+    action: direct
+    protocols: [tcp, udp]
+
+  - name: "Browsers via proxy, TCP only (example)"
+    enabled: false
+    process: [chrome.exe, msedge.exe, firefox.exe]
+    protocols: [tcp]
+    action: proxy
+    proxy: main
+
+  # Example domain rule. Works only with engine.dns: direct (and when the
+  # application does not use DoH/DoT).
+  # - name: "Example domains direct"
+  #   enabled: true
+  #   domains: ["*.example.com", "example.org"]
+  #   action: direct
+
+  # Example rule with a dedicated proxy and a full program path.
+  # - name: "Corporate app via corp"
+  #   process: ["C:\\Program Files\\Corp\\app.exe"]
+  #   ips: ["10.0.0.0/8"]
+  #   ports: ["443", "8443"]
+  #   protocols: [tcp]
+  #   action: proxy
+  #   proxy: corp
