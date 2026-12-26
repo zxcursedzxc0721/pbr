@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/icons/icon.png" width="96" alt="pbr icon" />
-</p>
-
 <h1 align="center">pbr</h1>
 
 <p align="center">
