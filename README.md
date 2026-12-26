@@ -2,8 +2,7 @@
 
 <p align="center">
   Windows command-line tool that routes traffic through SOCKS5 or HTTP proxies,<br>
-  or sends it direct or blocks it by YAML rules.<br>
-  <sub>Independent project built on <a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a> 4.4.0 — not affiliated with InterceptSuite</sub>
+  or sends it direct or blocks it by YAML rules.
 </p>
 
 <p align="center">

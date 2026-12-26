@@ -2,8 +2,7 @@
 
 <p align="center">
   Консольная утилита для Windows, которая направляет трафик через SOCKS5- или HTTP-прокси,<br>
-  пускает его напрямую или блокирует по правилам YAML.<br>
-  <sub>Независимый проект на движке <a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a> 4.4.0 — не связан с InterceptSuite</sub>
+  пускает его напрямую или блокирует по правилам YAML.
 </p>
 
 <p align="center">
