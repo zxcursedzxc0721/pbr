@@ -1,6 +1,29 @@
-# pbr
+<p align="center">
+  <img src="assets/icons/icon.png" width="96" alt="pbr icon" />
+</p>
 
-English | [Русский](README.ru.md)
+<h1 align="center">pbr</h1>
+
+<p align="center">
+  Windows command-line tool that routes traffic through SOCKS5 or HTTP proxies,<br>
+  or sends it direct or blocks it by YAML rules.<br>
+  <sub>Independent project built on <a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a> 4.4.0 — not affiliated with InterceptSuite</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zxcursedzxc0721/pbr/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zxcursedzxc0721/pbr/build.yml?branch=main&style=for-the-badge&label=build" alt="Build"></a>
+  <a href="https://github.com/zxcursedzxc0721/pbr/releases/latest"><img src="https://img.shields.io/github/v/release/zxcursedzxc0721/pbr?style=for-the-badge&label=release" alt="Release"></a>
+  <img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/github/license/zxcursedzxc0721/pbr?style=for-the-badge&label=license&color=blue" alt="License">
+</p>
+
+<p align="center">
+  <a href="https://github.com/zxcursedzxc0721/pbr/releases/latest"><b>Download pbr</b></a>
+</p>
+
+<p align="center">
+  English | <a href="README.ru.md">Русский</a>
+</p>
 
 `pbr` is a small command-line wrapper around the **ProxyBridge 4.4.0** engine for
 Windows. One `pbr.exe` and one YAML file: it redirects Windows traffic through your
