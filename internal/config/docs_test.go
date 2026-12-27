@@ -13,7 +13,7 @@ func TestConfigDocFullTemplates(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read CONFIG.md: %v", err)
 	}
-	parts := strings.Split(string(data), "```yaml\n")
+	parts := strings.Split(strings.ReplaceAll(string(data), "\r\n", "\n"), "```yaml\n")
 	count := 0
 	for i, rest := range parts[1:] {
 		end := strings.Index(rest, "```")
