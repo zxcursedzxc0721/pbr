@@ -1,8 +1,5 @@
-<h1 align="center">pbr</h1>
-
 <p align="center">
-  Windows command-line tool that routes traffic through SOCKS5 or HTTP proxies,<br>
-  or sends it direct or blocks it by YAML rules.
+  <img src="docs/banner-en.png" alt="pbr - Windows traffic router with YAML rules" width="100%">
 </p>
 
 <p align="center">

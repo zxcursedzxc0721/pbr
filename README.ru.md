@@ -1,8 +1,5 @@
-<h1 align="center">pbr</h1>
-
 <p align="center">
-  Консольная утилита для Windows, которая направляет трафик через SOCKS5- или HTTP-прокси,<br>
-  пускает его напрямую или блокирует по правилам YAML.
+  <img src="docs/banner-ru.png" alt="pbr - маршрутизация трафика Windows по правилам YAML" width="100%">
 </p>
 
 <p align="center">
