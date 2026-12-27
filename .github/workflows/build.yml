@@ -3,6 +3,7 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -12,6 +13,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -29,3 +32,39 @@ jobs:
           name: pbr-windows-amd64
           path: dist/pbr.exe
           if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tag = $env:GITHUB_REF_NAME
+          } else {
+            $source = Get-Content -LiteralPath 'main.go' -Raw
+            $match = [regex]::Match($source, '(?m)^\s*version\s*=\s*"([^"]+)"')
+            if (-not $match.Success) {
+              throw 'Could not find version in main.go'
+            }
+            $tag = 'v' + $match.Groups[1].Value
+          }
+
+          Write-Host "Release tag: $tag"
+          gh release view $tag --json tagName *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag already exists; updating pbr.exe"
+            gh release upload $tag dist/pbr.exe --clobber
+          } else {
+            if ($env:GITHUB_REF_TYPE -eq 'branch') {
+              gh release create $tag dist/pbr.exe --title "pbr $tag" --target $env:GITHUB_SHA --generate-notes --latest
+            } else {
+              gh release create $tag dist/pbr.exe --title "pbr $tag" --generate-notes --latest
+            }
+          }
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
